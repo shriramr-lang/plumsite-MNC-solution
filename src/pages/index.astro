@@ -92,7 +92,7 @@ const SEC_ICONS: Record<string, string> = {
       <div class="solution-stats-grid gap-3rem">
         <div class="u-vflex-left-between t-m-center width-100">
           <div class="section-title-biege"><h2 class="heading-2" set:html={hl(PROOF.heading)} /></div>
-          <p class="gc-proof"><span class="gc-stat">{PROOF.shift.n}</span>{PROOF.shift.text}<span class="gc-proof-src">{PROOF.shift.source}</span></p>
+          <p class="gc-proof"><span class="gc-stat">{PROOF.shift.n}</span>{PROOF.shift.text}<span class="gc-proof-src" set:html={PROOF.shift.source} /></p>
         </div>
         <div class="stats-box product">
           <div class="hflex-between-stretch tm-left sp-enterprise">
@@ -215,16 +215,22 @@ const SEC_ICONS: Record<string, string> = {
     </div>
   </div></div></section>
 
-  <!-- 5. Why global brokers fall short. The four points sit around the
-       illustration, the same arrangement as the group-health quote page. -->
+  <!-- 5. Why global brokers fall short: heading left, numbered points right. -->
   <section class="section-white" id={BROKERS.id} data-nav="1"><div class="padding-global-2"><div class="u-container">
-    <div class="gc-brk-head">
-      <div class="section-title-purple"><h2 class="heading-2" set:html={hl(BROKERS.heading)} /></div>
-      <p class="gc-lede">{BROKERS.lede}</p>
-    </div>
     <div class="gc-brk-layout">
-      <Illustration img={IMAGES.brokers} class="gc-brk-art" sizes="(max-width: 991px) min(100vw, 440px), 36vw" />
-      {BROKERS.points.map((p) => <div class="gc-brk-point"><h3 set:html={p.title} /><p set:html={p.body} /></div>)}
+      <div class="gc-brk-head">
+        <div class="section-title-purple"><h2 class="heading-2" set:html={hl(BROKERS.heading)} /></div>
+        <p class="gc-lede">{BROKERS.lede}</p>
+      </div>
+      <ol class="gc-brk-points" role="list">
+        {BROKERS.points.map((p, i) => (
+          <li>
+            <span class="gc-brk-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 set:html={p.title} />
+            <p set:html={p.body} />
+          </li>
+        ))}
+      </ol>
     </div>
     <figure class="gc-brk-quote">
       <span class="gc-q-mark" aria-hidden="true">”</span>
@@ -238,22 +244,22 @@ const SEC_ICONS: Record<string, string> = {
     </aside>
   </div></div></section>
 
-  <!-- 6. How Plum runs your India plan, and what you can buy -->
+  <!-- 6. How Plum runs your India plan: centred heading, image flanked by points. -->
   <div class="background-dark" data-nav="0"><div class="hero-wrap is-relative">
     <section id={RUNS.id} aria-labelledby="hq-title"><div class="padding-global-2 pb-0"><div class="u-container">
-      <div class="gc-runs-layout">
+      <div class="gc-runs-head">
         <div class="section-title-biege"><h2 class="heading-2" id="hq-title" set:html={hl(RUNS.heading)} /></div>
-        <ol class="gc-runs-points" role="list">
-          {RUNS.blocks.map((b, i) => (
-            <li>
-              <span class="gc-runs-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{b.title}</h3>
-              <p set:html={b.body} />
-            </li>
-          ))}
-        </ol>
-        <div class="gc-runs-cta"><Button label={RUNS.cta} href={ctaHref('hq')} cta="hq" kind="red-on-dark" /></div>
       </div>
+      <div class="gc-runs-scene">
+        <Illustration img={IMAGES.hq} class="gc-runs-art" sizes="(max-width: 991px) min(100vw, 440px), 36vw" />
+        {RUNS.blocks.map((b) => (
+          <div class="gc-runs-point">
+            <h3>{b.title}</h3>
+            <p set:html={b.body} />
+          </div>
+        ))}
+      </div>
+      <div class="gc-runs-cta"><Button label={RUNS.cta} href={ctaHref('hq')} cta="hq" kind="red-on-dark" /></div>
     </div></div></section>
 
     <section id={BUY.id}><div class="padding-global-2 pb-0"><div class="w-layout-blockcontainer u-container w-container">
@@ -261,7 +267,6 @@ const SEC_ICONS: Record<string, string> = {
         <div class="gc-sticky"><div class="coverage-title-wp">
           <div class="section-title-biege"><h2 class="heading-2" set:html={hl(BUY.heading)} /></div>
           <p class="gc-lede" set:html={BUY.lede} />
-          <div class="gc-ph-coverage"><Illustration img={IMAGES.hq} sizes="(max-width: 991px) 100vw, 480px" /></div>
         </div></div>
         <div>
           {BUY.items.map((it, i) => (
@@ -401,7 +406,10 @@ const SEC_ICONS: Record<string, string> = {
   <!-- Related resources, the same block as the live page, after the close. -->
   <section class="section-gradient" id={RESOURCES.id} data-nav="1" aria-labelledby="resources-title"><div class="padding-global-2"><div class="u-container">
     <div class="lit-container">
-      <div class="lit-container-heading-wrap"><div class="lit-heading"><h2 class="heading-2" id="resources-title">{RESOURCES.heading}</h2></div></div>
+      <div class="lit-container-heading-wrap"><div class="lit-heading">
+        <h2 class="heading-2" id="resources-title">{RESOURCES.heading}</h2>
+        <p class="gc-lede">{RESOURCES.lede}</p>
+      </div></div>
       <div class="lit-container-content">
         <div class="lit-content-leftcol">
           {RESOURCES.reports.map((r, i) => (

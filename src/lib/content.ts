@@ -54,8 +54,8 @@ export const PROOF = {
   ],
   shift: {
     n: '150%',
-    text: 'more global companies start with an Indian benefits partner than three years ago.',
-    source: `Source: ${REPORT}, Plum`,
+    text: 'more conversations between global companies and India-based benefits partners than three years ago.',
+    source: 'Source: <a href="https://gcc.economictimes.indiatimes.com/news/industry-trends/gccs-spend-nearly-3-times-more-than-local-indian-businesses-on-employee-health-benefits/134535693">The Economic Times</a>',
   },
   logos: [
     { file: 'atlassian', name: 'Atlassian', h: 15.6 },
@@ -332,7 +332,8 @@ export const CLOSING = {
 /** The live page's resources block, after the closing call to action. */
 export const RESOURCES = {
   id: 'resources',
-  heading: 'Great benefits meet great outcomes.',
+  heading: 'Recommended reading for you',
+  lede: 'Employee health benefits in India are changing as employers rethink what to cover and how people access care. Explore Plum’s research, data stories and playbooks to see what those changes mean for your benefits strategy.',
   reports: [
     {
       title: 'Employee Health Report 2025',
