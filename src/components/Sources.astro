@@ -1,0 +1,10 @@
+---
+// A closed "Sources and method" note: a native <details>, so it opens without
+// script and its text stays in the HTML for crawlers, out of the reader's way.
+// `what` is read only by screen readers, so the page's notes can be told apart.
+// Put the note's paragraphs in the slot. Styles: .gc-srcs in public/app.css.
+import { SOURCES } from '../lib/content';
+interface Props { what: string; class?: string }
+const { what, class: cls } = Astro.props;
+---
+<details class:list={['gc-srcs', cls]}><summary>{SOURCES.label}<span class="gc-sr"> for {what}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" /></svg></summary><slot /></details>

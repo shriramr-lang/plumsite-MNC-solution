@@ -1,0 +1,25 @@
+User-agent: *
+Disallow: /lp/brand
+Disallow: /switch
+Disallow: /grievances
+Disallow: /disclaimer
+Disallow: /privacy$
+Disallow: /terms$
+Disallow: /wellness-thank-you
+Disallow: /thank-you-term-life
+Disallow: /playbook-thank-you
+Disallow: /thank-you-hr-toolkit
+Disallow: /thank-you-lite
+Disallow: /thank-you-state-of-eb
+Disallow: /renewal
+Disallow: /fresh-estimate
+Disallow: /blog/tags
+Disallow: /*?__hssc=
+Disallow: /*&__hssc=
+
+Sitemap: https://www.plumhq.com/standard-of-employee-benefits/sitemap.xml
+Sitemap: https://www.plumhq.com/india-benefits-stack/sitemap.xml
+Sitemap: https://www.plumhq.com/mnc-solution/sitemap.xml
+
+
+Sitemap: https://www.plumhq.com/sitemap.xml

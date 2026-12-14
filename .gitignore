@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+*.log
+.DS_Store
+.claude/launch.json
+
+# Design sources (Figma exports, PDFs, raw asset folders) stay out of the repo.
+# Put them in design/ and write the optimised files into public/.
+/design/

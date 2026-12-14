@@ -1,0 +1,670 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   MNC solution page styles. The sections use the plumhq.com Webflow classes in
+   public/plum-chrome/base-site.css; this file adds what the site has no class
+   for. After editing run `npm run versions` (the URL carries ?v=<hash>).
+   ───────────────────────────────────────────────────────────────────────── */
+
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 2147483647; padding: .5rem .9rem; background: #fffaf2; color: #3a0e2b; border-radius: 4px; }
+.skip-link:focus { top: 1rem; }
+img, video { max-width: 100%; }
+
+/* The site stylesheet names Passenger Sans "Passengersans" and loads it from
+   Webflow's CDN; point that name at the local files too. */
+@font-face{font-family:Passengersans;src:url(fonts/PassengerSans-Light.woff2) format('woff2');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:Passengersans;src:url(fonts/PassengerSans-Regular.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Passengersans;src:url(fonts/PassengerSans-Medium.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Passengersans;src:url(fonts/PassengerSans-Semibold.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+
+@font-face { font-family: 'Passenger Sans'; src: url('fonts/PassengerSans-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Passenger Sans'; src: url('fonts/PassengerSans-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Passenger Sans'; src: url('fonts/PassengerSans-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Passenger Sans'; src: url('fonts/PassengerSans-Semibold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gt Alpina Standard'; src: url('fonts/GT-Alpina-Standard-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gt Alpina Standard'; src: url('fonts/GT-Alpina-Standard-Light.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Gt Alpina Standard'; src: url('fonts/GT-Alpina-Standard-Light-Italic.woff2') format('woff2'); font-weight: 300; font-style: italic; font-display: swap; }
+/* Azeret Mono is the face on the report's tables. Latin-ext carries the rupee sign. */
+@font-face { font-family: 'Azeret Mono'; src: url('fonts/AzeretMono-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Azeret Mono'; src: url('fonts/AzeretMono-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+main { display: block; overflow-x: clip; }
+main section[id] { scroll-margin-top: 96px; }
+main a:focus-visible, main summary:focus-visible { outline: 3px solid #FF4052; outline-offset: 3px; border-radius: 4px; }
+main h3 { margin: 0; }
+main p { margin: 0; }
+main ol, main ul.gc-logos, main ul.gc-badges { list-style: none; margin: 0; padding: 0; }
+
+/* Hero: the site's own, no breadcrumb (it lives in the JSON-LD). The site's
+   image uses object-fit: fill, which stretches art in a taller column; cap it. */
+.gc-hero .hero-inner-wrap { padding-top: 150px; padding-bottom: 110px; }
+.gc-hero .solution-hero { align-items: center; }
+.gc-hero .solution-hero-image { object-fit: cover; min-height: 0; height: auto; aspect-ratio: 100/86; display: block; }
+
+/* Shared type: section ledes at the site's hero-para size, on a readable measure. */
+main strong { font-family: inherit; font-weight: 600; }
+.gc-lede { margin-top: 20px; max-width: 42rem; font-size: 1.25rem; line-height: 1.5; letter-spacing: -.01em; }
+.gc-lede-flush { margin-top: 0; }
+/* Keeps a lone word off the hero intro's last line. */
+.solution-hero-para .body-large { text-wrap: pretty; }
+/* Section headlines break into even lines, never one word alone at the end.
+   The h1 keeps its designed four-line break on desktop and balances only
+   once the hero stacks, below 992px. */
+main h2, main h3.gc-matrix-h, main .csp-cta-heading p { text-wrap: balance; }
+@media (max-width: 991px) { main h1 { text-wrap: balance; } }
+.gc-center { margin-left: auto; margin-right: auto; text-align: center; }
+
+/* Dark band extras. */
+.gc-pb-0 { padding-bottom: 0 !important; }
+.gc-h-sm { font-size: 2rem !important; max-width: 24ch; }
+.gc-logos { grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+.gc-logos li { display: flex; align-items: center; justify-content: center; min-height: 68px; padding: 14px 18px; }
+.gc-logos img { width: auto; max-width: 74%; object-fit: contain; filter: brightness(0) invert(93%) sepia(12%) saturate(300%) hue-rotate(330deg); opacity: .9; }
+.gc-more { display: inline-block; margin-top: 10px; font-size: 14px; color: #FF4052; text-decoration: none; }
+.gc-more:hover { text-decoration: underline; }
+.gc-more::after { content: ' \2197'; }
+.gc-overlay { margin-top: 48px; overflow: hidden; }
+.gc-overlay .gc-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.gc-overlay .eb-content-container { position: relative; margin-left: auto; margin-right: 3rem; }
+.why-choose-desc { text-transform: none; }
+.gc-stat { display: block; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.1; margin-bottom: 4px; }
+.gc-spacer { height: 4rem; }
+
+/* Buttons: the site's button-3/4 at its 48px height, one line, sized to the label.
+   The site fixes hero buttons at 195px and 389px and stretches others full width. */
+main a.button-3, main a.button-4 { white-space: nowrap; min-height: 48px; }
+.gc-hero .hero-cta-wp { grid-template-columns: auto auto; justify-content: start; }
+.gc-cta a.button-4 { display: inline-flex; width: auto; min-width: 250px; }
+
+/* Hover: the site animates these with Webflow interactions; here it is CSS.
+   The circle waits below the button and rises to fill it; the arrow slides out
+   up-right as its twin slides in. */
+main a.button-3 .button-hover-circle, main a.button-4 .button-hover-circle { transition: transform .5s cubic-bezier(.77, 0, .175, 1); }
+main a.button-3:is(:hover, :focus-visible) .button-hover-circle,
+main a.button-4:is(:hover, :focus-visible) .button-hover-circle { transform: translate(-50%, -34%) scale(1); }
+main a.button-3 .button-text-2, main a.button-4 .button-text-2, main a .button-arrow-wrapper { position: relative; z-index: 2; transition: color .3s ease; }
+main a .button-arrow { transition: transform .35s cubic-bezier(.77, 0, .175, 1); }
+main a:is(:hover, :focus-visible) .button-arrow.default,
+main a:is(:hover, :focus-visible) .button-arrow.hover { transform: translate(8px, -8px); }
+main a.stroke-dark-hoverdark:is(:hover, :focus-visible) :is(.button-text-2, .button-arrow-wrapper) { color: #fff1e5; }
+main a.solid-red-hover-light:is(:hover, :focus-visible) :is(.button-text-2, .button-arrow-wrapper) { color: #491236; }
+@media (prefers-reduced-motion: reduce) { main a .button-hover-circle, main a .button-arrow { transition: none; } }
+
+/* Coverage: headline and intro pinned top-left while the list scrolls. */
+.gc-coverage { align-items: start; gap: 4rem; }
+.gc-sticky { position: sticky; top: 120px; }
+
+/* Why India: the /mnc-solution "See where your India benefits stand" layout. */
+.gc-why .ms-benefits-stand { gap: 2.5rem; }
+.gc-why .features-img-wrap { border-radius: 4px; overflow: hidden; }
+.gc-why .benefits-stand-image { height: 100%; display: block; border-radius: 4px; object-position: 45% 50%; }
+.gc-inline { margin-top: 6px; }
+.gc-h-md { font-size: 2.75rem !important; }
+
+/* Hub types: the /health-checkups "Custom plans for every workforce segment" cards. */
+.gc-hubs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 2.5rem; }
+.gc-hubs-img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; }
+/* Says the cards' dollar amounts are US dollars; sits above the cards like the line above the country table. */
+.gc-hub-cur { margin: 2.5rem 0 0; font-size: 14px; line-height: 1.4; opacity: .7; }
+.gc-hub-cur + .gc-hubs { margin-top: 12px; }
+.gc-hub { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 30px; background: #fffaf2; border: 1px solid rgba(58, 14, 43, .3); border-radius: 4px; }
+.gc-hub-title { margin: 0; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.05; letter-spacing: -.02em; color: #570e40; }
+.gc-hub-why { margin-top: 12px; font-size: 1rem; line-height: 1.4; color: rgba(58, 14, 43, .65); }
+.gc-hub-rows { list-style: none; margin: 0; padding: 0; }
+.gc-hub-rows li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 6px; border-top: .5px solid rgba(58, 14, 43, .7); font-size: 1rem; line-height: 1.4; color: rgba(58, 14, 43, .65); }
+.gc-hub-rows li span { min-width: 0; overflow-wrap: anywhere; }
+.gc-hub-rows i { flex: 0 0 9px; height: 9px; margin-top: 6px; border: 1px solid rgba(58, 14, 43, .65); border-radius: 100%; }
+
+/* Process: the /enterprise-solution "Consultative sales process" three-column layout. */
+.csp-3-col-grid.steps.gc-process { place-items: stretch; gap: clamp(24px, 3.4vw, 48px); grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+.gc-process > * { min-width: 0; }
+.gc-process .enter-csp-right-coll { gap: 2.5rem; }
+.gc-process-img { align-self: start; position: sticky; top: 120px; border-radius: 4px; overflow: hidden; }
+.gc-process .csp-image { aspect-ratio: 4 / 5; height: auto; border-radius: 4px; display: block; object-position: 55% 70%; }
+.gc-process .csp-cta-wrap { width: 100%; max-width: 320px; color: #fff1e5; }
+.gc-process .csp-cta-heading .blt-medium { font-family: 'Gt Alpina Standard', Georgia, serif; font-size: 1.5rem; line-height: 1.15; }
+.gc-process .csp-cta-image { width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block; }
+.gc-process .csp-cta-wrap a.button-3 { display: flex; width: 100%; }
+
+/* Light band: split layouts, tables and stat rows in the site's type and rules. */
+.gc-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+.gc-block { margin-top: 7rem; }
+.gc-cta { margin-top: 32px; }
+.gc-subhead { margin-top: 4rem; }
+.gc-steps { gap: 0; }
+.gc-steps .border-btm-wrap, .gc-stats3 .border-btm-wrap, .gc-stats4 .border-btm-wrap { padding: 20px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.gc-stats3, .gc-stats4 { display: grid; gap: 0 3rem; margin-top: 2.5rem; }
+.gc-stats3 { grid-template-columns: repeat(3, 1fr); }
+.gc-stats4 { grid-template-columns: repeat(4, 1fr); }
+.gc-table-wrap { margin-top: 2.5rem; overflow-x: auto; }
+.gc-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; color: #2b0b21; }
+.gc-table th, .gc-table td { text-align: left; vertical-align: top; padding: 18px 24px 18px 0; border-bottom: .57px solid #2b0b2126; }
+.gc-table thead th { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; opacity: .6; padding-top: 0; }
+.gc-table tbody th { font-weight: 500; width: 30%; }
+.gc-table td.hl { color: #571541; font-weight: 500; }
+.gc-source { margin-top: 16px; font-size: 13px; opacity: .7; max-width: 60rem; }
+.gc-source a { color: inherit; }
+/* Sources and method: closed notes under the country table, plan cards and
+   matrix. The summary reads as a quiet link with a chevron; open, the note is
+   the old 13px source style. */
+.gc-srcs { margin-top: 12px; max-width: 60rem; font-size: 13px; line-height: 1.5; color: #3a0e2b; }
+.gc-srcs > summary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; cursor: pointer; list-style: none; opacity: .7; text-decoration: underline; text-decoration-color: rgba(58, 14, 43, .35); text-underline-offset: 3px; }
+.gc-srcs > summary::-webkit-details-marker { display: none; }
+.gc-srcs > summary:hover { opacity: 1; }
+.gc-srcs > summary svg { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.gc-srcs[open] > summary svg { transform: rotate(180deg); }
+.gc-srcs > p { margin: 4px 0 0; opacity: .7; }
+.gc-srcs > p + p { margin-top: 8px; }
+/* On a dark band (the claims card): light text, centred like the old note. */
+.gc-srcs-dark { color: #fff1e5; }
+.gc-srcs-dark > summary { opacity: .75; text-decoration-color: rgba(255, 241, 229, .4); }
+.gc-srcs-dark > summary:hover { opacity: 1; }
+.gc-srcs-dark > p { opacity: .75; }
+.gc-srcs a { color: inherit; }
+@media (prefers-reduced-motion: reduce) { .gc-srcs > summary svg { transition: none; } }
+.gc-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
+.gc-badges .step-label { width: auto; }
+
+/* FAQ: the site drives this with a Webflow interaction; here it is native <details>. */
+.faq-head { list-style: none; cursor: pointer; }
+.faq-head::-webkit-details-marker { display: none; }
+/* base-site.css hides answers (display:none) for Webflow's own toggle JS,
+   which this app doesn't load; <details> handles open/closed natively. */
+.faq-wrap .faq-answer-4 { display: block; height: auto; overflow: visible; }
+.faq-wrap:not([open]) .minus { opacity: 1; }
+.faq-wrap[open] .plus { opacity: 0; transform: rotate(90deg); }
+.gc-updated { margin-top: 3rem; }
+
+@media (max-width: 991px) {
+  .gc-sticky { position: static; }
+  .gc-hubs-img { aspect-ratio: 4 / 3; height: auto; }
+  .csp-3-col-grid.steps.gc-process { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gc-process .enter-csp-right-coll { grid-column: 1 / -1; }
+  .gc-process .csp-cta-wrap { max-width: none; }
+  .gc-process-img { position: static; }
+  .gc-why .benefits-stand-image { aspect-ratio: 4 / 3; height: auto; }
+  .gc-hero .hero-inner-wrap { padding-top: 120px; padding-bottom: 64px; }
+  .gc-hero .solution-hero-image { aspect-ratio: 100/70; }
+  .gc-overlay .eb-content-container { margin-right: auto; }
+  .gc-lede { font-size: 1.125rem; }
+  .gc-split { grid-template-columns: 1fr; gap: 2.5rem; }
+  .gc-stats3, .gc-stats4 { grid-template-columns: 1fr 1fr; }
+  .gc-block { margin-top: 4.5rem; }
+}
+@media (max-width: 767px) {
+  .gc-hubs, .csp-3-col-grid.steps.gc-process { grid-template-columns: minmax(0, 1fr); }
+  .gc-hub { padding: 24px; gap: 20px; }
+  .gc-hub-title { font-size: 1.75rem; }
+  .gc-h-md { font-size: 1.75rem !important; } /* below the 2rem section headings, as on desktop */
+  .gc-process-img { order: 3; }
+  .gc-hero .hero-cta-wp { grid-template-columns: 1fr; }
+  main .section-cta-wp, main .button-wrapper, main .gc-cta { width: 100%; max-width: none; align-self: stretch; }
+  main a.button-3, main a.button-4 { display: flex; width: 100%; min-width: 0; }
+  .gc-cta a.button-4 { display: flex; width: 100%; min-width: 0; }
+  .gc-more { padding: 10px 0; margin-top: 0; }
+  .gc-stats3, .gc-stats4 { grid-template-columns: 1fr; }
+  .gc-logos { grid-template-columns: repeat(2, 1fr); }
+  .gc-logos li { min-height: 60px; padding: 12px; }
+  .gc-table thead { display: none; }
+  .gc-table, .gc-table tbody, .gc-table tr, .gc-table th, .gc-table td { display: block; width: auto; }
+  .gc-table tr { padding: 14px 0; border-bottom: .57px solid #2b0b2126; }
+  .gc-table th, .gc-table td { border: 0; padding: 4px 0; }
+  .gc-table tbody th { width: auto; font-size: 1.125rem; margin-bottom: 4px; }
+  .gc-overlay.eb-content-wrap { display: block; padding: 0; background: none; height: auto; }
+  .gc-overlay .gc-cover { position: static; display: block; height: auto; aspect-ratio: 16 / 10; object-position: 20% 50%; }
+  .gc-overlay .eb-content-container { margin: 12px 0 0; }
+  .gc-table td::before { content: attr(data-label); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .6; }
+}
+
+/* The site's .eb-content-wrap.mcn-solution carries its own desk illustration as a
+   background; ours shows the claims illustration (an <img>, for alt text) instead. */
+.gc-overlay.eb-content-wrap { background-image: none; }
+
+/* MNC solution page additions, on top of the reference page's app.css. */
+
+mark.tbc { background: #ffe1bf; color: #3a0e2b; padding: 0 .25em; border-radius: 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.background-dark mark.tbc, .section-dark-1 mark.tbc { background: rgba(255, 64, 82, .22); color: #fff1e5; }
+
+/* Image placeholders, sized to the image they stand in for. */
+.mj-ph { margin: 0; display: flex; align-items: flex-end; width: 100%; padding: 20px; border: 1.5px dashed rgba(58, 14, 43, .45); border-radius: 4px; background: linear-gradient(160deg, #eae1e7 0%, #ffe4e5 55%, #ffe1bf 100%); color: #3a0e2b; overflow: auto; }
+.background-dark .mj-ph { border-color: rgba(255, 241, 229, .45); background: linear-gradient(160deg, #4a1a3c 0%, #733c61 60%, #992630 100%); color: #fff1e5; }
+.mj-ph figcaption { display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.45; }
+.mj-k { font-weight: 600; letter-spacing: .02em; }
+.mj-alt { opacity: .8; }
+.mj-p { display: block; padding: 10px 12px; border-radius: 4px; background: rgba(255, 255, 255, .55); font-family: inherit; font-size: 12px; line-height: 1.5; white-space: normal; user-select: all; }
+.background-dark .mj-p { background: rgba(0, 0, 0, .25); }
+.gc-why .mj-ph { height: 100%; min-height: 420px; }
+.gc-ph-coverage { margin-top: 2rem; }
+.gc-ph-coverage img { display: block; width: 100%; height: auto; }
+.gc-process-img .mj-ph { height: auto; }
+
+/* Proof strip: the 150% line sits where the award card was. */
+.gc-proof { margin-top: 2.5rem; max-width: 30ch; font-size: 1.125rem; line-height: 1.45; color: #fff1e5; }
+.gc-proof .gc-stat { font-size: 3.5rem; margin-bottom: 10px; }
+.gc-proof-src { display: block; margin-top: 12px; font-size: 13px; opacity: .65; }
+.gc-note-dark { margin-top: 16px; font-size: 13px; color: #fff1e5; opacity: .75; }
+
+
+/* Pull quote under the global-broker list. */
+.gc-pull { margin: 5rem 0 0; padding: 2.5rem 0 0; border-top: .57px solid rgba(58, 14, 43, .7); max-width: 52rem; }
+.gc-pull p { margin: 0; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 300; font-style: italic; font-size: 2.25rem; line-height: 1.15; letter-spacing: -.02em; color: #570e40; }
+.gc-pull cite { display: block; margin-top: 16px; font-style: normal; font-size: 14px; color: rgba(58, 14, 43, .7); }
+
+/* Customer story placeholder above the WeWork India quote. */
+.gc-story-ph { margin: 2rem auto 3rem; max-width: 46rem; padding: 24px; border: 1.5px dashed rgba(255, 241, 229, .45); border-radius: 4px; color: #fff1e5; font-size: 15px; line-height: 1.5; }
+.gc-story-ph p { margin-top: 10px; opacity: .85; }
+
+/* Security row above the FAQ. */
+.gc-security { padding-bottom: 4rem; margin-bottom: 4rem; border-bottom: .57px solid #2b0b2126; }
+.gc-sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+.gc-sec-lede { margin: 0; max-width: 30rem; font-size: 1.125rem; line-height: 1.5; color: #3a0e2b; opacity: .8; }
+.gc-sec-grid { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: .57px solid #2b0b2126; }
+.gc-sec-item { padding: 2rem 1.75rem 0 0; }
+.gc-sec-item + .gc-sec-item { padding-left: 1.75rem; border-left: .57px solid #2b0b2126; }
+.gc-sec-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(58, 14, 43, .25); border-radius: 50%; background: #fffaf2; color: #3a0e2b; }
+.gc-sec-title { margin: 1.25rem 0 .5rem; font-size: 1.125rem; line-height: 1.3; font-weight: 500; color: #3a0e2b; }
+.gc-sec-body { margin: 0; font-size: 15px; line-height: 1.5; color: #3a0e2b; opacity: .75; }
+.gc-sec-note { margin-top: 2rem; }
+
+#india-advantage .gc-split { align-items: end; }
+
+@media (max-width: 991px) {
+  .gc-sec-head { grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+  .gc-sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2rem; }
+  .gc-sec-item, .gc-sec-item + .gc-sec-item { padding: 1.75rem 1.5rem 1.75rem 0; border-left: 0; }
+  .gc-sec-item:nth-child(even) { padding-left: 1.5rem; border-left: .57px solid #2b0b2126; }
+  .gc-sec-item:nth-child(n+3) { border-top: .57px solid #2b0b2126; }
+  .gc-pull p { font-size: 1.75rem; }
+  .gc-why .mj-ph { min-height: 320px; }
+}
+@media (max-width: 767px) {
+  .gc-sec-grid { grid-template-columns: 1fr; }
+  .gc-sec-item, .gc-sec-item + .gc-sec-item, .gc-sec-item:nth-child(even) { display: grid; grid-template-columns: 48px 1fr; column-gap: 1rem; padding: 1.5rem 0; border-left: 0; }
+  .gc-sec-item + .gc-sec-item { border-top: .57px solid #2b0b2126; }
+  .gc-sec-icon { grid-row: span 2; }
+  .gc-sec-title { margin: 0 0 .25rem; align-self: end; }
+  .gc-proof .gc-stat { font-size: 2.75rem; }
+  .gc-proof { max-width: none; }
+}
+
+/* Answers still to be confirmed. */
+.faq-todo { background: #ffe1bf; padding: 0 .25em; border-radius: 2px; }
+.faq__q { margin: 0; font-weight: inherit; }
+
+/* Screen-reader-only text. */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Proof strip: advisor quote under the 150% line. */
+
+/* Benefits matrix, FY23 to FY26. */
+.gc-matrix-block { display: grid; grid-template-columns: 1fr; gap: 2.5rem; margin-top: 5rem; padding-top: 3rem; border-top: .57px solid rgba(58, 14, 43, .35); }
+.gc-matrix-h { margin: 0; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 400; font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; color: #3a0e2b; }
+.gc-matrix-body { margin: 1.25rem 0 0; font-size: 1rem; line-height: 1.6; color: #3a0e2b; max-width: 60ch; }
+/* The matrix as the SOEB report draws it: legend and axis key on top, one
+ * panel per year, a striped square per group anchored at the crossing. */
+.gc-mx3 { margin: 0; }
+.gc-mx3-defs { position: absolute; width: 0; height: 0; }
+.gc-mx3-axes { font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 10px 2rem; margin: 14px 0 0; font-size: 15px; color: #3a0e2b; }
+.gc-mx3-axes span { display: inline-flex; align-items: center; gap: 10px; }
+.gc-mx3-axes svg { width: 26px; height: 14px; fill: none; stroke: #3a0e2b; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.gc-mx3-axes span + span svg { width: 12px; height: 22px; }
+.gc-mx3-panel { display: block; width: 100%; height: auto; overflow: visible; }
+.gc-mx3-axis path { fill: none; stroke: #a99be0; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.gc-mx3-panel text { font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; fill: #3a0e2b; }
+.gc-mx3-hook { fill: none; stroke: rgba(58, 14, 43, .45); stroke-width: 1; }
+.gc-mx3-panel .is-lead .gc-mx3-hook { stroke: #e5489b; }
+
+/* Global brokers: centred heading, illustration in the middle, two points
+   above the midline and two below, matching the group-health quote page. */
+.gc-brk-head { text-align: center; }
+.gc-brk-head h2 { max-width: 16em; margin-inline: auto; }
+.gc-brk-head .gc-lede { max-width: 40rem; margin-inline: auto; }
+.gc-brk-layout { display: grid; gap: 0 clamp(24px, 3.8vw, 52px); margin-top: clamp(28px, 4.2vw, 56px); }
+.gc-brk-art, .gc-brk-layout > .mj-ph { justify-self: center; width: min(100%, 440px); height: auto; margin-bottom: 24px; aspect-ratio: 1; object-fit: cover; object-position: center 42%; border-radius: 4px; }
+.gc-brk-point { min-width: 0; padding: 20px 0; border-top: 1px solid rgba(58, 14, 43, .2); }
+.gc-brk-point h3 { margin: 0; font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; font-weight: 500; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.2; letter-spacing: -.02em; color: #3a0e2b; text-wrap: pretty; }
+.gc-brk-point p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; color: #6b4a5e; }
+/* Miguel's line, in the report's quote style: a mark, centred type, a brace,
+   then the name and the role. The words stay the approved paraphrase. */
+.gc-brk-quote { margin: 4rem auto 0; padding: 0; border: 0; max-width: 40rem; text-align: center; }
+.gc-brk-quote blockquote { margin: 0; border: 0; }
+.gc-q-mark { display: block; font-family: 'Gt Alpina Standard', Georgia, serif; font-size: 2.4rem; line-height: .6; color: #b5908f; margin-bottom: 1rem; }
+.gc-brk-quote p { margin: 0 auto; max-width: 36rem; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 300; font-style: normal; font-size: clamp(1.7rem, 1.15rem + 1.1vw, 2.35rem); line-height: 1.12; letter-spacing: -.01em; color: #55151b; text-align: center; text-wrap: balance; }
+.gc-q-brace { display: block; width: min(100%, 26rem); height: 16px; margin: 1.4rem auto .8rem; overflow: visible; }
+.gc-q-brace path { fill: none; stroke: #b5908f; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gc-q-name, .gc-q-role { display: block; font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; font-size: .95rem; font-style: normal; line-height: 1.4; }
+.gc-q-name { color: #55151b; }
+.gc-q-role { color: #9C7BFF; }
+.gc-brk-quote .gc-more { margin-top: 1.1rem; }
+/* Related resources: the live page's card. Covers stay whole; the case-study
+   picture fills its frame. */
+#resources .lit-card-image { width: 42%; height: auto; object-fit: cover; border-radius: .5rem; }
+#resources .lit-card-wrap { height: auto; aspect-ratio: 16 / 10; overflow: hidden; border-radius: .5rem; }
+#resources .image-full { width: 100%; height: 100%; object-fit: cover; object-position: 22% center; }
+#resources .lit-card-subheading a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 991px) {
+  #resources .lit-content-rightcol { width: 100%; border-top: 1px solid #2b0b2133; }
+  #resources .lit-btn-container .button-wrapper { min-width: 0; }
+}
+@media (max-width: 479px) {
+  #resources .lit-card-image { width: 100%; }
+}
+
+/* Same quote on a dark band: cream type, the lilac role unchanged. */
+.background-dark .gc-brk-quote p,
+.background-dark .gc-q-name { color: #fff8f2; }
+.gc-brk-split { margin-top: 3rem; padding: 1.75rem 2rem; background: #fffaf2; border: 1.5px solid #3a0e2b; border-radius: 16px; }
+.gc-brk-split .gc-brk-b { max-width: 62rem; }
+.gc-brk-t { margin: 0; font-family: 'Gt Alpina Standard', Georgia, serif; font-weight: 400; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.01em; color: #3a0e2b; }
+.gc-brk-b { margin: .75rem 0 0; font-size: 15px; line-height: 1.55; color: #3a0e2b; }
+
+/* Claims: both sets of metrics are visible without JS. With tabs enabled,
+   panels share a grid cell so the card does not jump when switching. */
+.gc-cl-card { padding-top: 28px; }
+.gc-cl-tabs { display: flex; gap: 4px; margin-bottom: 8px; padding: 4px; border: 1px solid rgba(255, 248, 242, .3); border-radius: 999px; background: rgba(43, 11, 33, .25); }
+.gc-cl-tabs[hidden] { display: none; }
+.gc-cl-tab { flex: 1 1 auto; margin: 0; padding: 9px 16px; border: 0; border-radius: 999px; background: transparent; color: #fff8f2; font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; font-weight: 500; font-size: 14px; line-height: 1.2; letter-spacing: .01em; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
+.gc-cl-tab:hover { background: rgba(255, 248, 242, .14); }
+.gc-cl-tab[aria-selected='true'] { background: #fff8f2; color: #3a0e2b; }
+.gc-cl-tab:focus-visible { outline: 2px solid #ffb4a8; outline-offset: 2px; }
+.gc-cl-panels { display: grid; gap: 1rem; }
+.gc-cl-label { margin: 0 0 .4rem; color: inherit; }
+.gc-cl-ready .gc-cl-panels { gap: 0; }
+.gc-cl-ready .gc-cl-panel { grid-area: 1 / 1; }
+.gc-cl-ready .gc-cl-label { display: none; }
+.gc-overlay:has(.gc-cl-card:not(.gc-cl-ready)) { height: auto; }
+.gc-cl-panel:focus-visible { outline: 2px solid #ffb4a8; outline-offset: 6px; border-radius: 4px; }
+.gc-cl-panel.is-off { visibility: hidden; }
+.gc-faq-link { margin-top: .75rem; }
+.gc-faq-link a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+@media (prefers-reduced-motion: reduce) { .gc-cl-tab { transition: none; } }
+
+@media (max-width: 991px) {
+  .gc-matrix-block { grid-template-columns: 1fr; gap: 2.5rem; }
+  /* The site lifts the card's max-width here; the longer health labels would
+     then stretch it across the whole image. */
+  .gc-overlay .gc-cl-card { width: min(540px, calc(100% - 3rem)); }
+}
+@media (max-width: 767px) {
+  .gc-overlay .gc-cl-card { width: auto; }
+}
+@media (max-width: 567px) {
+  .gc-cl-tab { padding: 9px 10px; font-size: 13px; }
+  .gc-brk-quote p { font-size: 1.45rem; }
+}
+
+/* ── Spacing and layering pass (2026-12-09) ───────────────────────────── */
+
+/* Buttons: the arrow's spacer shrank to nothing on longer labels
+   ("Benchmark your India plan"), so the arrow touched the last letter. */
+main a.button-3 .button-arrow-wrapper, main a.button-4 .button-arrow-wrapper { padding-left: 16px; }
+
+/* base-site.css sets ul, ol { font-family: Inter }, which this app does not
+   load, so list text (hub rows, broker points, badges) fell back to Times. */
+main ul, main ol { font-family: inherit; }
+
+/* Country guide: the card sits in the band's own padding, the same above and
+   below, instead of under three stacked paddings with almost none beneath. */
+#countries .eb-section-bg, #countries .eb-section-subheader-wrap, #countries .ibsb { padding-top: 0; padding-bottom: 0; }
+
+/* Run your India plan: numbered benefits from the group-health quote page. */
+.gc-runs-layout { display: grid; gap: clamp(24px, 3.8vw, 52px); }
+.gc-runs-layout .heading-2 { max-width: 12em; text-wrap: pretty; }
+.gc-runs-points { display: grid; gap: clamp(24px, 3.5vw, 48px) clamp(22px, 3vw, 40px); }
+.gc-runs-points li { min-width: 0; }
+.gc-runs-number { display: block; margin-bottom: 12px; color: rgba(255, 241, 229, .8); font: italic 300 clamp(20px, 2vw, 26px)/1 'Gt Alpina Standard', Georgia, serif; }
+.gc-runs-points h3 { color: #fff1e5; font: 500 clamp(20px, 1.8vw, 25px)/1.2 Passengersans, 'Passenger Sans', system-ui, sans-serif; letter-spacing: -.02em; text-wrap: pretty; }
+.gc-runs-points p { max-width: 40ch; margin-top: 8px; color: rgba(255, 241, 229, .82); font-size: 16px; line-height: 1.45; }
+@media (min-width: 620px) {
+  .gc-runs-points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .gc-runs-cta a.button-3 { display: inline-flex; width: auto; min-width: 250px; }
+}
+@media (min-width: 900px) {
+  .gc-runs-layout {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    grid-template-areas: "heading points" "cta points";
+    grid-template-rows: 1fr auto;
+    gap: 24px clamp(36px, 6vw, 88px);
+  }
+  .gc-runs-layout > .section-title-biege { grid-area: heading; align-self: start; }
+  .gc-runs-points { grid-area: points; align-self: start; }
+  .gc-runs-cta { grid-area: cta; align-self: end; }
+}
+
+/* Closing CTA: the original MNC artwork frames the copy. Reserve a strip
+   above and below the copy when there is no room at the sides. */
+.gc-closing { position: relative; }
+.gc-closing .padding-section-med { position: relative; min-height: 0; padding-block: clamp(8rem, 26vw, 11rem) clamp(8rem, 19vw, 11rem); }
+.gc-closing-art { position: absolute; inset: 0; max-width: 1280px; margin-inline: auto; pointer-events: none; }
+.gc-closing-art img { position: absolute; display: block; height: auto; }
+.gc-closing-art :is(.gc-closing-arch, .gc-closing-hands) {
+  width: clamp(64px, 16vw, 108px);
+  aspect-ratio: 1 / .9;
+  object-fit: cover;
+}
+.gc-closing-arch { left: 10%; top: 2rem; transform: skewY(-16deg); }
+.gc-closing-hands { right: 10%; top: 2.4rem; transform: skewY(16deg); }
+.gc-closing-art :is(.gc-closing-skyline, .gc-closing-towers) { width: clamp(56px, 13vw, 99px); }
+.gc-closing-skyline { left: 18%; bottom: 2.8rem; transform: skewX(23deg); }
+.gc-closing-towers { right: 14%; bottom: 3.2rem; transform: skewX(-23deg); }
+.gc-closing-art :is(.gc-closing-abstract, .gc-closing-sunset) { width: clamp(28px, 6vw, 50px); }
+.gc-closing-abstract { left: 42%; top: 1.6rem; transform: skewX(15deg); }
+.gc-closing-sunset { right: 43%; bottom: 1.8rem; transform: skewX(-15deg); }
+
+@media (min-width: 992px) {
+  .gc-closing .padding-section-med { padding-block: clamp(10rem, 14vw, 13rem) clamp(9rem, 11vw, 11rem); }
+  .gc-closing .u-vflex-center-center { max-width: 58vw; margin-inline: auto; }
+  .gc-closing-art :is(.gc-closing-arch, .gc-closing-hands) { width: min(14.5%, 200px); }
+  .gc-closing-arch { left: 5.5%; top: 15%; }
+  .gc-closing-hands { right: 5.5%; top: 16%; }
+  .gc-closing-art :is(.gc-closing-skyline, .gc-closing-towers) { width: min(8.5%, 121px); }
+  .gc-closing-skyline { left: 20%; bottom: 16%; }
+  .gc-closing-towers { right: 18%; bottom: 19%; }
+  .gc-closing-art :is(.gc-closing-abstract, .gc-closing-sunset) { width: min(4.3%, 56px); }
+  .gc-closing-abstract { left: 27%; top: 12%; }
+  .gc-closing-sunset { right: 34%; bottom: 10%; }
+}
+
+/* ── Phone pass (2026-12-09) ──────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  /* Hero: the same 16px side margins as every other section; it had 36px,
+     so its image and buttons were narrower than everything below them. */
+  .product-hero-2.gc-hero { padding-left: 16px; padding-right: 16px; }
+  .gc-hero .hero-inner-wrap { padding-left: 0; padding-right: 0; }
+  .gc-hero .solution-hero-lefttopcol { padding-right: 0; }
+  .gc-hero .body-large, .gc-hero p { line-height: 1.45; }
+
+  /* Body copy: the site drops it to 14px on phones; long answers and step
+     text read better at 15px. */
+  main .body-regular-3 { font-size: 15px; line-height: 1.5; }
+
+  /* Comparison table: country label beside its value instead of above it,
+     which halves the height of each row. */
+  .gc-table td { position: relative; padding: 5px 0 5px 6rem; }
+  .gc-table td::before { position: absolute; left: 0; top: 5px; width: 5.5rem; line-height: calc(1rem * 1.45); }
+  .gc-table tbody th { margin-bottom: 6px; }
+
+  /* Office-type illustrations: a shorter crop on a narrow screen. */
+  .gc-hubs-img { aspect-ratio: 16 / 9; }
+
+  /* Switching: heading, picture, the three steps, then the call to action.
+     The call to action used to sit above the steps it asks people to take. */
+  .csp-3-col-grid.steps.gc-process { gap: 2rem; }
+  .gc-process .enter-csp-right-coll { display: contents; }
+  .gc-process .enter-csp-right-coll > :first-child { order: 1; }
+  .gc-process-img { order: 2; }
+  .gc-process .gc-steps { order: 3; }
+  .gc-process .csp-cta-wrap { order: 4; }
+  .gc-process .csp-image { aspect-ratio: 16 / 9; object-position: 50% 45%; }
+
+  /* Country guide card: the board needs 284px, and the card's own padding
+     left it 248px at 360 and 278px at 390, so the board and the card's
+     heading ran past the right edge. The page already supplies the 16px side
+     margin, so the section drops its own and the card slims to 16px. */
+  #countries .ibsb { padding-left: 0; padding-right: 0; }
+  #countries .ibsb-card { padding-left: 16px; padding-right: 16px; }
+  /* With that room the board's letters can grow with the screen: 13px
+     cells at 360px wide, about 14 at 390, up to 16. */
+  #countries .ibsb-rows { --c: clamp(13px, 3.6vw, 16px); }
+
+  /* Tap targets of at least 44px: the claims tabs and the country rows. */
+  .gc-cl-tab { min-height: 44px; }
+  #countries .ibsb-row { min-height: 44px; }
+}
+
+
+/* Copy round (2026-12-09). The advantage heading stands alone over the table. */
+.gc-adv-title { max-width: 44rem; }
+/* From 768px the four points sit two across, with the picture above them.
+   From 992px the picture takes the centre column and the points flank it. */
+@media (min-width: 768px) {
+  .gc-brk-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gc-brk-art, .gc-brk-layout > .mj-ph { grid-column: 1 / -1; }
+}
+@media (min-width: 992px) {
+  .gc-brk-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .gc-brk-art, .gc-brk-layout > .mj-ph { grid-area: 1 / 2 / span 2; width: 100%; margin: 0; align-self: center; }
+  .gc-brk-point:nth-child(-n+3) { align-self: end; border: 0; padding: 0 0 clamp(24px, 3vw, 42px); }
+  .gc-brk-point:nth-child(n+4) { padding: clamp(24px, 3vw, 42px) 0 0; }
+}
+@media (max-width: 767px) {
+  .gc-brk-quote { margin-top: 3rem; }
+}
+/* The matrix heading is longer now; keep it to a readable line length. */
+.gc-matrix-h { max-width: 44rem; }
+/* Office cards: titles and descriptions share one row and the benefit lists
+   another, so all three lists start on the same line whatever the length of
+   the title above them. */
+@media (min-width: 768px) {
+  .gc-hubs-img { grid-row: span 2; }
+  .gc-hub { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 32px; align-content: start; }
+}
+@media (min-width: 1280px) {
+  .gc-hubs { grid-template-columns: minmax(0, .85fr) repeat(3, minmax(0, 1fr)); }
+}
+
+/* Benefits matrix, animated (2026-12-09): one panel that plays FY23 to FY26
+   once it scrolls into view (public/app.js), with year buttons to step or
+   replay. Copy on the left, chart on the right from 992px. */
+.gc-mx3-panel { max-width: 520px; margin-top: 1.5rem; }
+.gc-mx3-fy { font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.gc-mx3-v { font-size: 14px; }
+.gc-mx3-panel .is-lead .gc-mx3-v { font-weight: 700; }
+.gc-mx3-g rect { transition: opacity .2s; }
+.gc-mx3-src { grid-column: 1 / -1; margin: 0; max-width: 72ch; text-align: left; }
+.gc-mx3-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 1.25rem; max-width: 520px; font-family: 'Passengersans', 'Passenger Sans', system-ui, sans-serif; }
+.gc-mx3-steps[hidden] { display: none; }
+.gc-mx3-steps button { appearance: none; background: none; border: 0; border-bottom: 2px solid rgba(58, 14, 43, .15); border-radius: 0; margin: 0; padding: 12px 14px 10px; min-height: 44px; font: inherit; font-size: 14px; font-weight: 500; line-height: 1; color: rgba(58, 14, 43, .6); cursor: pointer; }
+.gc-mx3-steps button[aria-pressed="true"] { color: #3a0e2b; border-bottom-color: #e5489b; }
+.gc-mx3-steps button:hover { color: #3a0e2b; }
+.gc-mx3-steps button:focus-visible { outline: 2px solid #571541; outline-offset: 2px; }
+.gc-mx3-steps .gc-mx3-play { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border-bottom-color: transparent; color: #571541; }
+.gc-mx3-play svg { width: 11px; height: 11px; fill: currentColor; }
+.gc-sr { position: absolute; display: block; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (min-width: 992px) {
+  .gc-matrix-block { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 4rem; align-items: start; }
+  .gc-matrix-block .gc-mx3-panel { margin-top: 1.75rem; }
+}
+@media (max-width: 767px) {
+  .gc-mx3-steps button { padding: 12px 10px 10px; }
+}
+
+/* The four groups, beside the matrix (2026-12-09). The list is the legend:
+   striped swatch, name, FY23 to FY26 share, one line on what it means. */
+.gc-mx3-keys { list-style: none; margin: 2rem 0 0; padding: 0; max-width: 60ch; border-top: .57px solid rgba(58, 14, 43, .2); }
+.gc-mx3-keys li { padding: 16px 0; border-bottom: .57px solid rgba(58, 14, 43, .2); }
+.gc-mx3-key-h { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; line-height: 1.3; color: #3a0e2b; }
+.gc-mx3-key-h i { flex: none; width: 14px; height: 13px; background: repeating-linear-gradient(90deg, var(--c) 0 2px, transparent 2px 5px); }
+.gc-mx3-key-h strong { font-weight: 500; }
+.gc-mx3-key-h > span { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgba(58, 14, 43, .7); }
+.gc-mx3-key-b { margin: 6px 0 0 24px; font-size: 15px; line-height: 1.5; color: rgba(58, 14, 43, .85); }
+
+/* Office cards: a "Top-quartile plan" label above each list (2026-12-09). The
+   head is a column so the label sits at the foot of the shared title row and
+   lines up across all three cards. */
+.gc-hub-head { display: flex; flex-direction: column; }
+.gc-hub-label { margin: auto 0 0; padding-top: 24px; font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .01em; color: #570e40; }
+@media (max-width: 767px) { .gc-hub-label { padding-top: 18px; } }
+
+/* India and eight countries. The grid follows the report's tables: Azeret
+   Mono, a lavender rule, lilac row labels, maroon column headers, and an open
+   top-left cell. India sits beside one country picked from the menu (app.js).
+   Without script all nine show and the table scrolls sideways, with the
+   benefit names staying put. Under 768px each country sits on its own line. */
+.gc-adv-bar { margin-top: 2rem; }
+.gc-adv-hint { margin: 0; font-size: 14px; line-height: 1.4; opacity: .7; }
+.gc-pick { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; font-family: 'Azeret Mono', ui-monospace, 'SF Mono', Menlo, monospace; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #734f9c; font-variant-ligatures: none; }
+.gc-pick[hidden] { display: none; }
+.gc-pick label { font-weight: 400; }
+.gc-pick select { width: 4.5rem; min-width: 0; min-height: 0; padding: 0 18px 3px 0; border: 0; border-bottom: 1px solid #C9B8E8; border-radius: 0; color: #802029; font: inherit; font-weight: 500; line-height: 1.2; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23802029' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0 center / 12px; -webkit-appearance: none; appearance: none; }
+.gc-pick select:hover { border-bottom-color: #802029; }
+.gc-pick select:focus-visible { outline: 2px solid #802029; outline-offset: 3px; }
+.gc-detail { margin-top: 1rem; }
+.gc-detail [hidden] { display: none !important; }
+.gc-table-9 {
+  --tb: #C9B8E8;
+  --th: #802029;
+  --tf: #734f9c;
+  --tc: #43141d;
+  --cell-block: 10px;
+  --cell-inline: 16px;
+  font-family: 'Azeret Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--tc);
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'calt' 0;
+}
+.gc-table-9 th, .gc-table-9 td {
+  border: 1px solid var(--tb);
+  padding: var(--cell-block) var(--cell-inline);
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+  color: var(--tc);
+  background: transparent;
+}
+.gc-table-9 thead th { padding: var(--cell-block) var(--cell-inline); color: var(--th); font-size: 1em; font-weight: 500; letter-spacing: 0; text-transform: none; opacity: 1; vertical-align: middle; }
+.gc-table-9 thead th:first-child { border-top-color: transparent; border-left-color: transparent; }
+.gc-table-9 tbody th { border-left-color: transparent; color: var(--tf); font-weight: 400; }
+.gc-table-9 td.hl, .gc-table-9 th.hl { color: var(--th); font-weight: 500; }
+@media (max-width: 767px) { .gc-hub-cur { margin-top: 2rem; } .gc-hub-cur + .gc-hubs { margin-top: 1rem; } }
+@media (min-width: 768px) {
+  .gc-adv-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; margin-top: 2.5rem; }
+  .gc-pick { margin-top: 0; }
+  .gc-detail:not(.is-picked) { overflow-x: auto; }
+  .gc-detail:not(.is-picked) .gc-table-9 { min-width: 1500px; }
+  .gc-table-9 { table-layout: fixed; }
+  .gc-table-9 thead th:first-child { width: 26%; }
+  .gc-table-9 thead th { background: #fffaf2; }
+  .gc-detail.is-picked .gc-table-9 thead th { position: sticky; top: 70px; z-index: 1; } /* the country row stays under the site header */
+  .gc-detail:not(.is-picked) .gc-table-9 thead th:first-child,
+  .gc-detail:not(.is-picked) .gc-table-9 tbody th { position: sticky; left: 0; z-index: 1; background: #fffaf2; }
+  .gc-detail:not(.is-picked) .gc-table-9 thead th:first-child { z-index: 2; }
+}
+/* Laptops and up: a little tighter, so the menu and the whole table still fit
+   on one screen below the 70px site header. */
+@media (min-width: 1024px) {
+  .gc-pick { font-size: 12.5px; }
+  .gc-table-9 { --cell-block: 8px; --cell-inline: 16px; font-size: 12.5px; }
+  .gc-table-9 thead th:first-child { width: 22%; }
+  .gc-detail { margin-top: 12px; }
+}
+@media (max-width: 767px) {
+  .gc-table-9, .gc-table-9 tbody th, .gc-table-9 td { font-family: 'Azeret Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+  .gc-table-9 tbody th { padding: 10px 0 8px; font-size: 13px; color: var(--tf); border: 0; border-bottom: 1px solid var(--tb); }
+  .gc-table-9 td, .gc-table-9 td.hl { --label-inline: clamp(5.5rem, 26vw, 6.5rem); padding: 8px 0 8px var(--label-inline); font-size: 13px; font-weight: 400; color: #43141d; background: none; border: 0; }
+  .gc-table-9 td.hl { color: #802029; font-weight: 500; }
+  .gc-table-9 td::before { top: 8px; width: calc(var(--label-inline) - .45rem); text-transform: none; letter-spacing: 0; opacity: 1; font-size: 12px; font-weight: 500; color: #802029; }
+  .gc-pick select { min-height: 44px; padding-top: 10px; padding-bottom: 8px; }
+}

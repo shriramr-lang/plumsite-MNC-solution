@@ -1,0 +1,22 @@
+---
+// The plumhq.com button (button-3 on dark bands, button-4 on light ones), with
+// its circle-and-arrow hover. Every CTA carries data-cta for the cta_click event.
+interface Props { label: string; href: string; cta: string; kind?: 'red' | 'stroke' | 'red-on-dark' }
+const { label, href, cta, kind = 'red' } = Astro.props;
+const k = {
+  red: ['button-4 solid-red-hover-dark', 'solid-red-hover-dark-2', 'solid-red-hover-dark-3', 'solid-red-hover-dark-4'],
+  stroke: ['button-4 stroke-dark-hoverdark', 'stroke-dark-hover-dark-2', 'stroke-dark-hover-dark-3', 'stroke-dark-hover-dark-4'],
+  'red-on-dark': ['button-3 solid-red-hover-light', 'solid-red-hover-light-6', 'solid-red-hover-light-3', 'solid-red-hover-light-4'],
+}[kind];
+const arrow = '<svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 21L21 1M21 1H1M21 1V21" stroke="currentColor" stroke-width="2"/></svg>';
+---
+<a href={href} class={`${k[0]} w-inline-block`} data-cta={cta}>
+  <div class={`button-text-2 ${k[1]}`}>{label}</div>
+  <div class={`button-arrow-wrapper ${k[2]}`}>
+    <div class="button-arrow-container">
+      <div class="button-arrow default w-embed" set:html={arrow} />
+      <div class="button-arrow hover w-embed" set:html={arrow} />
+    </div>
+  </div>
+  <div class={`button-hover-circle ${k[3]}`}></div>
+</a>

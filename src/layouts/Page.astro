@@ -1,0 +1,86 @@
+---
+// The page shell: analytics, the SEO head, the main site's navbar and footer.
+//
+// Analytics: the main site's GTM container (GA4 and ad pixels come through it)
+// on production hosts only, plus Ahrefs Web Analytics, which is not in GTM.
+// GA4 is never loaded directly: every page view would count twice.
+import versions from '../lib/asset-versions.json';
+import { canonical, href, MOUNT, GTM_ID, GTM_HOSTS, AHREFS_ANALYTICS_KEY, SOCIAL, ORG_NAME } from '../lib/site';
+import { PAGE } from '../lib/content';
+import { graph, serialize } from '../lib/schema';
+import { navbar, footer, navScript, CHROME, NAV_DEFAULT } from '../lib/chrome';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const v = versions as Record<string, string>;
+const asset = (p: string) => `${href(p)}?v=${v[p] ?? '0'}`;
+// A staging mount (any base other than the production mount) stays out of search.
+const staging = base !== MOUNT;
+const url = canonical('');
+const ogImage = `${canonical('/og/share.jpg')}?v=${v['og/share.jpg'] ?? '0'}`;
+
+// The Markdown edition, also as an HTTP Link header for agents that read
+// headers first. Only sent where the page renders on request (Webflow Cloud).
+Astro.response.headers.append('Link', `<${href('index.md')}>; rel="alternate"; type="text/markdown"`);
+
+const analytics =
+  (GTM_ID && !staging
+    ? `<script>if(/${GTM_HOSTS}/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});` +
+      `var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;` +
+      `f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');}else{window.dataLayer=window.dataLayer||[];}</script>`
+    : '<script>window.dataLayer=window.dataLayer||[];</script>') +
+  (AHREFS_ANALYTICS_KEY && !staging ? `<script src="https://analytics.ahrefs.com/analytics.js" data-key="${AHREFS_ANALYTICS_KEY}" async></script>` : '');
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<Fragment set:html={analytics} />
+<title>{PAGE.title}</title>
+<meta name="description" content={PAGE.description}>
+<link rel="canonical" href={url}>
+<meta name="robots" content={staging ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}>
+<meta name="author" content={ORG_NAME}>
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={ORG_NAME}>
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content={url}>
+<meta property="og:title" content={PAGE.ogTitle}>
+<meta property="og:description" content={PAGE.description}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={PAGE.ogAlt}>
+<meta name="twitter:card" content="summary_large_image">
+{SOCIAL.twitter && <meta name="twitter:site" content={SOCIAL.twitter}>}
+<meta name="twitter:title" content={PAGE.ogTitle}>
+<meta name="twitter:description" content={PAGE.description}>
+<meta name="twitter:image" content={ogImage}>
+<meta name="twitter:image:alt" content={PAGE.ogAlt}>
+
+<link rel="icon" type="image/png" sizes="32x32" href={href('favicon-32.png')}>
+<link rel="icon" type="image/png" sizes="192x192" href={href('favicon-192.png')}>
+<link rel="apple-touch-icon" href={href('apple-touch-icon.png')}>
+<slot name="head" />
+<link rel="stylesheet" href={asset('plum-chrome/base-site.css')}>
+{CHROME && <link rel="stylesheet" href={asset('plum-chrome/chrome.css')}>}
+<link rel="stylesheet" href={asset('app.css')}>
+
+<link rel="sitemap" type="application/xml" href={href('sitemap.xml')}>
+<link rel="alternate" type="text/markdown" href={href('index.md')} title="This page in Markdown, for AI assistants and agents">
+<link rel="describedby" type="text/plain" href={href('llms.txt')} title="Plain-text summary for AI assistants">
+<script type="application/ld+json" set:html={serialize(graph())} />
+</head>
+<body class:list={['body', 'app', 'app--light-hero', { 'app--chrome': CHROME }]}>
+<a class="skip-link" href="#main">Skip to content</a>
+<Fragment set:html={navbar} />
+<main id="main" data-nav={NAV_DEFAULT}>
+<slot />
+</main>
+<Fragment set:html={footer} />
+<Fragment set:html={navScript} />
+<script is:inline src={asset('app.js')} defer></script>
+</body>
+</html>

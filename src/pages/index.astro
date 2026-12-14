@@ -1,0 +1,435 @@
+---
+// The MNC solution page, section by section, in the plumhq.com Webflow classes
+// (public/plum-chrome/base-site.css) plus the page's own rules in public/app.css.
+// Copy lives in src/lib/content.ts. Every local URL goes through href(), every
+// CTA through ctaHref('<placement>') with a matching data-cta.
+//
+// data-nav tells the site navbar which colours to use over a section:
+// "0" for a dark section (light text), "1" for a light one.
+import Page from '../layouts/Page.astro';
+import Button from '../components/Button.astro';
+import Illustration from '../components/Illustration.astro';
+import Sources from '../components/Sources.astro';
+import { ctaHref, href } from '../lib/site';
+import {
+  HERO, PROOF, ADVANTAGE, OFFER, BROKERS, RUNS, BUY, CLAIMS, STORY, SWITCHING, SECURITY, SOURCES, FAQ, CLOSING, RESOURCES, IMAGES, hl,
+} from '../lib/content';
+import board from '../sections/country-board.html?raw';
+
+const img = (p: string) => href(p);
+const srcset = (s: string) => s.split(', ').map((x) => { const [u, w] = x.split(' '); return `${href(u)} ${w}`; }).join(', ');
+const heroSizes = '(max-width: 991px) 100vw, 45vw';
+
+
+// The benefits matrix as the SOEB report draws it, animated: one panel, a
+// striped square per group anchored at the axis crossing, growing and
+// shrinking from FY23 to FY26 (public/app.js plays it). Side scales with the
+// square root of the share, so area reads as share. viewBox 370x350. The
+// server draws the last year, which is what readers without script or with
+// reduced motion see. Colour carries the story: holistic leaders (pink) and
+// insurance-strong (violet); the other two groups stay grey.
+const MX = OFFER.matrix;
+const mxColors = ['#a89c96', '#e5489b', '#7f736d', '#8f7fd6']; // cell order: TL, TR, BL, BR
+const mxLegend = [1, 3, 0, 2]; // story groups first
+const MXC = { x: 180, y: 168, k: 17 };
+const r1 = (n: number) => Math.round(n * 10) / 10;
+const mxGeo = (q: number, v: number) => {
+  const s = r1(Math.max(6, MXC.k * Math.sqrt(v)));
+  const sx = q % 2 === 0 ? -1 : 1;
+  const sy = q < 2 ? -1 : 1;
+  const cx = MXC.x + sx * s;
+  const cy = MXC.y + sy * s;
+  return {
+    s,
+    x: sx < 0 ? cx : MXC.x,
+    y: sy < 0 ? cy : MXC.y,
+    hook: `M${r1(cx - sx * 7)} ${r1(cy + sy * 4)}Q${r1(cx + sx * 4)} ${r1(cy + sy * 4)} ${r1(cx + sx * 4)} ${r1(cy - sy * 7)}`,
+    lx: r1(cx + sx * 8),
+    ly: r1(sy < 0 ? cy - 9 : cy + 20),
+    anchor: sx < 0 ? 'end' : 'start',
+  };
+};
+const mxLast = MX.years.length - 1;
+const mxNow = MX.cells.map((c, q) => ({ ...mxGeo(q, c.shares[mxLast]), v: c.shares[mxLast], lead: !!c.lead }));
+const mxData = JSON.stringify({ x: MXC.x, y: MXC.y, k: MXC.k, years: MX.years, names: MX.cells.map((c) => c.name), reads: MX.cells.map((c) => c.read), shares: MX.cells.map((c) => c.shares) });
+const mxTip = (q: number, i: number) => `${MX.cells[q].name}: ${MX.cells[q].read.toLowerCase()}. ${MX.cells[q].shares[i]}% in ${MX.years[i]}.`;
+const SEC_ICONS: Record<string, string> = {
+  shield: '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
+  audit: '<path d="M9 4h6v3H9z"/><path d="M15 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2"/><path d="M9 14l2 2 4-4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>',
+  regulator: '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/>',
+};
+---
+<Page>
+<link slot="head" rel="preload" as="image" imagesrcset={srcset(HERO.image.srcset)} imagesizes={heroSizes} fetchpriority="high" />
+<div class="page-wrap">
+
+  <!-- 1. Hero -->
+  <section class="product-hero-2 tert gc-hero" data-nav="1">
+    <div class="hero-inner-wrap"><div class="hero-inner-titlewrap solution-hero">
+      <div class="solution-hero-leftcol">
+        <div class="solution-hero-lefttopcol"><div class="solution-hero-title">
+          <h1 class="heading-1" set:html={hl(HERO.headline)} />
+        </div></div>
+        <div class="line-track horizontal is-mulberrywine-40"></div>
+        <div class="solution-hero-lefttopcol pr-1rem">
+          <div class="solution-hero-para">{HERO.lede.map((p) => <div class="body-large" set:html={p} />)}</div>
+          <div class="hero-cta-wp">
+            <Button label={HERO.cta} href={ctaHref('hero')} cta="hero" />
+            <Button label={HERO.secondary.label} href={HERO.secondary.href} cta="hero-guide" kind="stroke" />
+          </div>
+        </div>
+      </div>
+      <div class="solution-hero-rightcol">
+        <img class="solution-hero-image" src={img(HERO.image.src)} srcset={srcset(HERO.image.srcset)} sizes={heroSizes} width={HERO.image.width} height={HERO.image.height} alt={HERO.image.alt} fetchpriority="high" decoding="async" />
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 2. Proof strip -->
+  <div class="background-dark" data-nav="0"><div class="hero-wrap is-relative">
+    <section aria-label="Plum in numbers"><div class="padding-global-2"><div class="w-layout-blockcontainer u-container w-container">
+      <div class="solution-stats-grid gap-3rem">
+        <div class="u-vflex-left-between t-m-center width-100">
+          <div class="section-title-biege"><h2 class="heading-2" set:html={hl(PROOF.heading)} /></div>
+          <p class="gc-proof"><span class="gc-stat">{PROOF.shift.n}</span>{PROOF.shift.text}<span class="gc-proof-src">{PROOF.shift.source}</span></p>
+        </div>
+        <div class="stats-box product">
+          <div class="hflex-between-stretch tm-left sp-enterprise">
+            {PROOF.stats.map((s) => (
+              <div class="u-vflex-center-center gap-12-mob">
+                <div class="hflex-center"><div class="stats-nums"><div class="body-display-2">{s.n}</div></div></div>
+                <div class="stats-label startup">{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <div class="line-track is-white _w-100"></div>
+      <ul class="logo-4col gc-logos" aria-label="Global companies that use Plum in India">
+        {PROOF.logos.map((l) => <li class="logo-wrap-2 remove-p"><img src={img(`img/logos/${l.file}.webp`)} alt={l.name} style={`height:${l.h}px`} loading="lazy" decoding="async" /></li>)}
+          </ul>
+        </div>
+      </div>
+    </div></div></section>
+  </div></div>
+
+  <!-- 3 and 4. India advantage, and what companies like yours offer -->
+  <section class="section-gradient solution-page" id={ADVANTAGE.id} data-nav="1"><div class="padding-global-2"><div class="u-container">
+    <div class="section-title-purple gc-adv-title"><h2 class="heading-2" set:html={hl(ADVANTAGE.heading)} /></div>
+    <p class="gc-lede gc-adv-lede" set:html={ADVANTAGE.lede} />
+    <!-- India beside one country picked from the menu (app.js). All nine
+         countries stay in the HTML, so search and AI tools read every cell.
+         Without script all nine show and the table scrolls sideways. Under
+         768px each country sits on its own line (see app.css). -->
+    <div class="gc-adv-bar">
+      <p class="gc-adv-hint" id="adv-cur">{ADVANTAGE.currency}</p>
+      <div class="gc-pick" data-adv-pick-wrap hidden>
+        <label for="adv-pick">{ADVANTAGE.detail.pick}</label>
+        <select id="adv-pick" data-adv-pick aria-controls="adv-table">
+          {ADVANTAGE.columns.slice(1).map((c, i) => <option value={String(i + 1)}>{c}</option>)}
+        </select>
+      </div>
+    </div>
+    <div class="gc-detail" id="adv-table" tabindex="0" role="region" aria-label={ADVANTAGE.detail.region} aria-describedby="adv-cur">
+      <table class="gc-table gc-table-9">
+        <thead><tr><th scope="col">{ADVANTAGE.corner}</th>{ADVANTAGE.columns.map((c, i) => <th scope="col" class={i === 0 ? 'hl' : undefined} data-col={String(i)}>{c}</th>)}</tr></thead>
+        <tbody>
+          {ADVANTAGE.rows.map((r) => (
+            <tr><th scope="row">{r.label}</th>{r.cells.map((cell, i) => <td class={i === 0 ? 'hl' : undefined} data-col={String(i)} data-label={ADVANTAGE.columns[i]} set:html={cell} />)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <!-- Every long source note is a closed Sources and method (components/Sources.astro). -->
+    <Sources what={SOURCES.for.adv}>
+      <p set:html={ADVANTAGE.source} />
+      <p><a href={ADVANTAGE.guide.href}>{ADVANTAGE.guide.label}</a></p>
+    </Sources>
+
+    <div class="gc-block" id={OFFER.id}>
+      <div class="section-title-purple"><h2 class="heading-2 gc-h-md" set:html={hl(OFFER.heading)} /></div>
+      <p class="gc-lede">{OFFER.lede}</p>
+      <p class="gc-hub-cur" id="hub-cur">{OFFER.currency}</p>
+      <div class="gc-hubs" aria-describedby="hub-cur">
+        <img class="gc-hubs-img" src={img(OFFER.image.src)} srcset={srcset(OFFER.image.srcset)} sizes="(max-width: 991px) 100vw, 260px" width={OFFER.image.width} height={OFFER.image.height} alt={OFFER.image.alt} loading="lazy" decoding="async" />
+        {OFFER.hubs.map((h) => (
+          <div class="gc-hub">
+            <div class="gc-hub-head"><h3 class="gc-hub-title" set:html={h.title} /><p class="gc-hub-why" set:html={h.why} /><p class="gc-hub-label">{OFFER.planLabel}</p></div>
+            <ul class="gc-hub-rows">{h.rows.map((r) => <li><span set:html={r} /><i aria-hidden="true"></i></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <Sources what={SOURCES.for.plans}><p set:html={OFFER.source} /></Sources>
+      <div class="gc-matrix-block">
+        <div class="gc-matrix-copy">
+          <h3 class="gc-matrix-h" set:html={hl(OFFER.matrix.heading)} />
+          <p class="gc-matrix-body">{OFFER.matrix.body}</p>
+          <ul class="gc-mx3-keys">
+            {mxLegend.map((q) => (
+              <li>
+                <p class="gc-mx3-key-h"><i style={`--c:${mxColors[q]}`} aria-hidden="true"></i><strong>{MX.cells[q].name}</strong><span>{MX.cells[q].shares[0]}% <span class="gc-sr">in {MX.years[0]},</span><span aria-hidden="true">→</span> {MX.cells[q].shares[mxLast]}%<span class="gc-sr"> in {MX.years[mxLast]}</span></span></p>
+                <p class="gc-mx3-key-b">{MX.cells[q].about}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure class="gc-mx3" data-mx={mxData}>
+          <svg aria-hidden="true" width="0" height="0" class="gc-mx3-defs">
+            <defs>
+              {mxColors.map((c, q) => (
+                <pattern id={`mxp${q}`} width="4.6" height="10" patternUnits="userSpaceOnUse"><rect width="1.8" height="10" fill={c}></rect></pattern>
+              ))}
+            </defs>
+          </svg>
+          <p class="gc-mx3-axes" aria-hidden="true">
+            <span><svg viewBox="0 0 26 12"><path d="M2 6H24M6 2 2 6 6 10M20 2 24 6 20 10" /></svg>{MX.xLabel}</span>
+            <span><svg viewBox="0 0 12 26"><path d="M6 2V24M2 6 6 2 10 6M2 20 6 24 10 20" /></svg>{MX.yLabel}</span>
+          </p>
+          <svg class="gc-mx3-panel" viewBox="0 0 370 350" aria-hidden="true">
+            <text class="gc-mx3-fy" x="2" y="22">{MX.years[mxLast]}</text>
+            <g class="gc-mx3-axis">
+              <path d="M12 168H358M180 32V344" />
+              <path d="M18 162 12 168 18 174M352 162 358 168 352 174M174 38 180 32 186 38M174 338 180 344 186 338" />
+            </g>
+            {mxNow.map((d, q) => (
+              <g class={d.lead ? 'gc-mx3-g is-lead' : 'gc-mx3-g'}>
+                <title>{mxTip(q, mxLast)}</title>
+                <rect x={d.x} y={d.y} width={d.s} height={d.s} fill={`url(#mxp${q})`} />
+                <path class="gc-mx3-hook" d={d.hook} />
+                <text class="gc-mx3-v" x={d.lx} y={d.ly} text-anchor={d.anchor}>{d.v}%</text>
+              </g>
+            ))}
+          </svg>
+          <div class="gc-mx3-steps" role="group" aria-label="Show the matrix for a year" hidden>
+            {MX.years.map((y, i) => <button type="button" data-y={i} aria-pressed={i === mxLast ? 'true' : 'false'}>{y}</button>)}
+            <button type="button" class="gc-mx3-play" aria-label={`Play ${MX.years[0]} to ${MX.years[mxLast]}`}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" /></svg>Play</button>
+          </div>
+          <table class="gc-sr">
+            <caption>Share of global companies on Plum in each benefits group, {MX.years[0]} to {MX.years[mxLast]}</caption>
+            <thead><tr><th scope="col">Group</th>{MX.years.map((y) => <th scope="col">{y}</th>)}</tr></thead>
+            <tbody>{MX.cells.map((c) => <tr><th scope="row">{c.name}: {c.read.toLowerCase()}</th>{c.shares.map((v) => <td>{v}%</td>)}</tr>)}</tbody>
+          </table>
+        </figure>
+        <Sources what={SOURCES.for.matrix} class="gc-mx3-src"><p set:html={MX.source} /></Sources>
+      </div>
+      <div class="gc-cta"><Button label={OFFER.cta} href={ctaHref('benchmarks')} cta="benchmarks" /></div>
+    </div>
+  </div></div></section>
+
+  <!-- 5. Why global brokers fall short. The four points sit around the
+       illustration, the same arrangement as the group-health quote page. -->
+  <section class="section-white" id={BROKERS.id} data-nav="1"><div class="padding-global-2"><div class="u-container">
+    <div class="gc-brk-head">
+      <div class="section-title-purple"><h2 class="heading-2" set:html={hl(BROKERS.heading)} /></div>
+      <p class="gc-lede">{BROKERS.lede}</p>
+    </div>
+    <div class="gc-brk-layout">
+      <Illustration img={IMAGES.brokers} class="gc-brk-art" sizes="(max-width: 991px) min(100vw, 440px), 36vw" />
+      {BROKERS.points.map((p) => <div class="gc-brk-point"><h3 set:html={p.title} /><p set:html={p.body} /></div>)}
+    </div>
+    <figure class="gc-brk-quote">
+      <span class="gc-q-mark" aria-hidden="true">”</span>
+      <blockquote><p>{BROKERS.quote.text}</p></blockquote>
+      <svg class="gc-q-brace" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1Q1 8 9 8H192Q198 8 200 15Q202 8 208 8H391Q399 8 399 1" /></svg>
+      <figcaption><span class="gc-q-name">{BROKERS.quote.name}</span><span class="gc-q-role">{BROKERS.quote.role}</span></figcaption>
+    </figure>
+    <aside class="gc-brk-split">
+      <h3 class="gc-brk-t" set:html={BROKERS.split.title} />
+      <p class="gc-brk-b" set:html={BROKERS.split.body} />
+    </aside>
+  </div></div></section>
+
+  <!-- 6. How Plum runs your India plan, and what you can buy -->
+  <div class="background-dark" data-nav="0"><div class="hero-wrap is-relative">
+    <section id={RUNS.id} aria-labelledby="hq-title"><div class="padding-global-2 pb-0"><div class="u-container">
+      <div class="gc-runs-layout">
+        <div class="section-title-biege"><h2 class="heading-2" id="hq-title" set:html={hl(RUNS.heading)} /></div>
+        <ol class="gc-runs-points" role="list">
+          {RUNS.blocks.map((b, i) => (
+            <li>
+              <span class="gc-runs-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{b.title}</h3>
+              <p set:html={b.body} />
+            </li>
+          ))}
+        </ol>
+        <div class="gc-runs-cta"><Button label={RUNS.cta} href={ctaHref('hq')} cta="hq" kind="red-on-dark" /></div>
+      </div>
+    </div></div></section>
+
+    <section id={BUY.id}><div class="padding-global-2 pb-0"><div class="w-layout-blockcontainer u-container w-container">
+      <div class="why-choose-grid gc-coverage">
+        <div class="gc-sticky"><div class="coverage-title-wp">
+          <div class="section-title-biege"><h2 class="heading-2" set:html={hl(BUY.heading)} /></div>
+          <p class="gc-lede" set:html={BUY.lede} />
+          <div class="gc-ph-coverage"><Illustration img={IMAGES.hq} sizes="(max-width: 991px) 100vw, 480px" /></div>
+        </div></div>
+        <div>
+          {BUY.items.map((it, i) => (
+            <div class={`why-choose-label-wrap tert-left mcn-coverage-item${i === BUY.items.length - 1 ? ' border-btm-none' : ''}`}>
+              <div class="homehero-desc-sec ch-14 u-weight-regular"><h3 class="subtitle-sans-medium">{it.title}</h3></div>
+              <div class="why-choose-desc"><p class="body-regular-3" set:html={it.body} />
+                <a class="gc-more" href={it.href} data-cta={it.cta}>{it.link}</a></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div></div></section>
+
+    <!-- Claims proof -->
+    <section id={CLAIMS.id}><div class="padding-global-2"><div class="w-layout-blockcontainer u-container w-container">
+      <div class="ueh-section-header-wrap"><div class="eb-section-heading"><h2 class="heading-2" set:html={hl(CLAIMS.heading)} /></div></div>
+      <div class="eb-section-subheader-wrap"><p class="gc-lede gc-center">{CLAIMS.lede}</p></div>
+      <div class="eb-content-wrap startup-sol mcn-solution gc-overlay">
+        <img class="gc-cover" src={img(CLAIMS.image.src)} srcset={srcset(CLAIMS.image.srcset)} sizes="(max-width: 991px) 100vw, 1200px" width={CLAIMS.image.width} height={CLAIMS.image.height} alt={CLAIMS.image.alt} loading="lazy" decoding="async" />
+        <!-- One card, two sets of figures. Both panels share a grid cell so the
+             card keeps the height of the taller one and nothing jumps on switch. -->
+        <div class="eb-content-container gc-cl-card" data-tabs>
+          <div class="gc-cl-tabs" role="tablist" aria-label="Claims and health figures" hidden>
+            <button type="button" class="gc-cl-tab" role="tab" id="gc-tab-exp" aria-selected="true" aria-controls="gc-panel-exp">{CLAIMS.expLabel}</button>
+            <button type="button" class="gc-cl-tab" role="tab" id="gc-tab-imp" aria-selected="false" aria-controls="gc-panel-imp" tabindex="-1">{CLAIMS.impactLabel}</button>
+          </div>
+          <div class="gc-cl-panels">
+            {[{ id: 'exp', label: CLAIMS.expLabel, rows: CLAIMS.stats }, { id: 'imp', label: CLAIMS.impactLabel, rows: CLAIMS.impact }].map((p) => (
+              <div class="gc-cl-panel" id={`gc-panel-${p.id}`} aria-labelledby={`gc-label-${p.id}`}>
+                <h3 class="gc-cl-label subtitle-sans-medium" id={`gc-label-${p.id}`}>{p.label}</h3>
+                {p.rows.map((s, i) => (
+                  <div class={`eb-content-text${i === 0 ? ' bt-r' : ''}`}><div class="body-regular-3"><strong class="gc-stat">{s.n}</strong> {s.label}</div></div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Sources what={SOURCES.for.claims} class="gc-srcs-dark gc-center"><p set:html={CLAIMS.note} /><p set:html={CLAIMS.impactNote} /></Sources>
+      <figure class="gc-brk-quote">
+        <span class="gc-q-mark" aria-hidden="true">”</span>
+        <blockquote><p>{STORY.quote.text}</p></blockquote>
+        <svg class="gc-q-brace" viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1Q1 8 9 8H192Q198 8 200 15Q202 8 208 8H391Q399 8 399 1" /></svg>
+        <figcaption><span class="gc-q-name">{STORY.quote.name}</span><span class="gc-q-role">{STORY.quote.role}</span></figcaption>
+        <a class="gc-more" href={STORY.quote.href}>{STORY.quote.link}</a>
+      </figure>
+    </div></div></section>
+  </div></div>
+
+  <!-- 7. How switching works -->
+  <section class="section-gradient solution-page" id={SWITCHING.id} data-nav="1"><div class="padding-global-2"><div class="u-container">
+    <div class="csp-3-col-grid steps gc-process">
+      <div class="enter-csp-right-coll">
+        <div>
+          <div class="u-line-height text-color-brand"><h2 class="heading-2" set:html={hl(SWITCHING.heading)} /></div>
+          <div class="section-subheader-wrap"><p class="gc-lede">{SWITCHING.lede}</p></div>
+        </div>
+        <div class="csp-cta-wrap"><div class="csp-cta-content">
+          <div class="csp-cta-heading"><p class="blt-medium" set:html={hl(SWITCHING.aside)} /></div>
+          <img class="csp-cta-image" src={img('img/cta-office-400.webp')} width="400" height="400" alt="Illustration of a quiet office corner with an armchair and a potted palm." loading="lazy" decoding="async" />
+          <Button label={SWITCHING.cta} href={ctaHref('switching')} cta="switching" kind="red-on-dark" />
+        </div></div>
+      </div>
+      <div class="gc-process-img"><Illustration img={IMAGES.switching} class="csp-image" sizes="(max-width: 991px) 100vw, 520px" /></div>
+      <ol class="u-vflex-stretch-between gap-31 gc-steps">
+        {SWITCHING.steps.map((s, i) => (
+          <li class="border-btm-wrap">
+            <div class={`step-label ${['', 'blue', 'green'][i]}`}><div class="blt-extra-small">Step {i + 1}</div></div>
+            <div class="homehero-desc-sec u-weight-medium"><h3 class="subtitle-serif-large">{s.title}</h3></div>
+            <div class="text-dark-3--op-60"><p class="body-regular-3" set:html={s.body} /></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div></div></section>
+
+  <!-- 9. Security and FAQ -->
+  <section class="section-white" id="faq" data-nav="1"><div class="padding-global-2 th-faq-padding"><div class="w-layout-blockcontainer u-container w-container">
+    <div class="gc-security">
+      <div class="gc-sec-head">
+        <div class="section-title-purple"><h2 class="heading-2 gc-h-md" set:html={hl(SECURITY.heading)} /></div>
+        <p class="gc-sec-lede">{SECURITY.lede}</p>
+      </div>
+      <ul class="gc-sec-grid">
+        {SECURITY.items.map((it) => (
+          <li class="gc-sec-item">
+            <span class="gc-sec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={SEC_ICONS[it.icon]} /></span>
+            <h3 class="gc-sec-title">{it.title}</h3>
+            <p class="gc-sec-body">{it.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="_2-col-grid faq gc-faq">
+      <h2 class="heading-2">{FAQ.heading}</h2>
+      <div class="faqs-container">
+        {FAQ.items.map((f, i) => (
+          <details class="faq-wrap faq__item" open={i === 0} data-todo={f.todo ? '[PLACEHOLDER answer to confirm]' : undefined}>
+            <summary class="faq-head">
+              <h3 class="faq__q"><span class="subtitle-sans-medium">{f.q}</span></h3>
+              <div class="accordian-icon" aria-hidden="true"><div class="minus"></div><div class="plus"></div></div>
+            </summary>
+            <div class="faq-answer-4 faq-a"><div class="faq-txt">
+              <p class={`body-regular-3${f.todo ? ' faq-todo' : ''}`}>{f.a}</p>
+              {f.link && <p class="gc-faq-link body-regular-3"><a href={f.link.href}>{f.link.label}</a></p>}
+            </div></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div></div></section>
+
+  <!-- 10. Country guides and final CTA -->
+  <div class="background-dark" data-nav="0">
+    <section id="countries"><div class="padding-global-2"><div class="w-layout-blockcontainer u-container w-container"><div class="eb-section-bg pb-0">
+      <div class="eb-section-subheader-wrap"><div class="body-large"><Fragment set:html={board} /></div></div>
+    </div></div></div></section>
+  </div>
+  <section class="section-dark-1 gc-closing" id="benchmark" aria-labelledby="benchmark-title" data-nav="1">
+    <div class="gc-closing-art" aria-hidden="true">
+      <img class="gc-closing-arch" src={img('img/closing-arch.webp')} alt="" width="184" height="210" loading="lazy" decoding="async" />
+      <img class="gc-closing-abstract" src={img('img/closing-abstract.avif')} alt="" width="62" height="66" loading="lazy" decoding="async" />
+      <img class="gc-closing-hands" src={img('img/closing-hands.webp')} alt="" width="192" height="218" loading="lazy" decoding="async" />
+      <img class="gc-closing-skyline" src={img('img/closing-skyline.webp')} alt="" width="151" height="117" loading="lazy" decoding="async" />
+      <img class="gc-closing-sunset" src={img('img/closing-sunset.webp')} alt="" width="62" height="65" loading="lazy" decoding="async" />
+      <img class="gc-closing-towers" src={img('img/closing-towers.webp')} alt="" width="151" height="117" loading="lazy" decoding="async" />
+    </div>
+    <div class="padding-global-2 padding-section-med"><div class="w-layout-blockcontainer u-container w-container">
+      <div class="u-vflex-center-center gap-22">
+        <div class="max-width-40rem"><h2 class="heading-2" id="benchmark-title" set:html={hl(CLOSING.heading)} /></div>
+        <div class="ss-cta-para"><div class="body-large">{CLOSING.body}</div></div>
+        <div class="button-wrapper min-width-200"><Button label={CLOSING.cta} href={ctaHref('closing')} cta="closing" /></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- Related resources, the same block as the live page, after the close. -->
+  <section class="section-gradient" id={RESOURCES.id} data-nav="1" aria-labelledby="resources-title"><div class="padding-global-2"><div class="u-container">
+    <div class="lit-container">
+      <div class="lit-container-heading-wrap"><div class="lit-heading"><h2 class="heading-2" id="resources-title">{RESOURCES.heading}</h2></div></div>
+      <div class="lit-container-content">
+        <div class="lit-content-leftcol">
+          {RESOURCES.reports.map((r, i) => (
+            <div class={`lit-content veticle${i === 0 ? ' border-bottom' : ''}`}>
+              <img class="lit-card-image _w-100" src={img(r.image.file)} width={r.image.width} height={r.image.height} alt={r.image.alt} loading="lazy" decoding="async" />
+              <div class="lit-card-rightcol _w-100"><div class="lit-card-text-wrap">
+                <div class="lit-card-heading"><h3 class="subtitle-serif-medium">{r.title}</h3></div>
+                <div class="lit-card-subheading"><p class="body-regular-3">{r.body} <a href={r.href}>{r.link}</a></p></div>
+              </div></div>
+            </div>
+          ))}
+        </div>
+        <div class="lit-content-rightcol">
+          <div class="lit-card-wrap height-50">
+            <img class="image-full radius height-full" src={img(RESOURCES.story.image.file)} width={RESOURCES.story.image.width} height={RESOURCES.story.image.height} alt={RESOURCES.story.image.alt} loading="lazy" decoding="async" />
+          </div>
+          <div class="lit-card-content"><div class="lit-card-max-wid">
+            <div class="lit-card-tag"><div class="blt-extra-small">{RESOURCES.story.tag}</div></div>
+            <div class="lit-card-heading"><h3 class="subtitle-serif-medium">{RESOURCES.story.title}</h3></div>
+            <div class="lit-card-subheading"><p class="body-regular-3">{RESOURCES.story.body}</p></div>
+            <div class="lit-btn-container"><div class="button-wrapper min-width-252">
+              <Button label={RESOURCES.story.cta} href={RESOURCES.story.href} cta="resources-cases" />
+            </div></div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div></div></section>
+
+</div>
+</Page>

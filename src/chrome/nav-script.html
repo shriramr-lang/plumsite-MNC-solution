@@ -1,0 +1,93 @@
+<script>
+  // Drives the plumhq.com navbar without Webflow's runtime (webflow.js and
+  // IX2 are not bundled): the mobile panel and its accordion, and the bar's
+  // colours per section. The class contract is styled in plum-chrome/chrome.css.
+  (function () {
+    var root = document.querySelector('.navbar.w-nav');
+    if (!root) return;
+    var button = root.querySelector('.nav-hamburger');
+    var menu = root.querySelector('.nav-menu');
+    var html = document.documentElement;
+    var DESKTOP = 992; // the chrome's own breakpoint (hover dropdowns above it)
+
+    // Mobile panel.
+    function setOpen(open) {
+      root.classList.toggle('nav--menu-open', open);
+      if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      html.style.overflow = open ? 'hidden' : '';
+    }
+    if (button && menu) {
+      menu.id = menu.id || 'plum-nav-menu';
+      button.setAttribute('role', 'button');
+      button.setAttribute('tabindex', '0');
+      button.setAttribute('aria-label', 'Menu');
+      button.setAttribute('aria-controls', menu.id);
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', function () { setOpen(!root.classList.contains('nav--menu-open')); });
+      button.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); button.click(); }
+      });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+      addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && root.classList.contains('nav--menu-open')) { setOpen(false); button.focus(); }
+      });
+    }
+
+    // Mobile accordion. Above the breakpoint the dropdowns open on hover and
+    // focus (CSS); below it there is no hover, so a tap toggles the item.
+    var items = [].slice.call(root.querySelectorAll('.nav-item'));
+    function closeItems() {
+      items.forEach(function (o) {
+        o.classList.remove('nav-item--open');
+        var l = o.querySelector('.nav-item-link');
+        if (l) l.setAttribute('aria-expanded', 'false');
+      });
+    }
+    items.forEach(function (item) {
+      var link = item.querySelector('.nav-item-link');
+      if (!link || !item.querySelector('.nav-item-dropdown')) return;
+      link.setAttribute('role', 'button');
+      link.setAttribute('tabindex', '0');
+      link.setAttribute('aria-expanded', 'false');
+      function toggle(e) {
+        if (innerWidth >= DESKTOP) return;
+        e.preventDefault();
+        var open = !item.classList.contains('nav-item--open');
+        closeItems();
+        if (open) { item.classList.add('nav-item--open'); link.setAttribute('aria-expanded', 'true'); }
+      }
+      link.addEventListener('click', toggle);
+      link.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+    });
+
+    // As on plumhq.com the bar's colours follow the section under it. It is
+    // clear at the top of the page; once scrolled it takes its background
+    // colour (.nav--scrolled), so copy doesn't show through the links.
+    // Sections are tagged [data-nav="0"] (dark: cream text) or "1" (light: plum text, and
+    // the dropdown bar turns cream). The last tagged element spanning the bar
+    // wins, so a tagged area inside a section can override the section.
+    var zones = [].slice.call(document.querySelectorAll('[data-nav]'));
+    var THEMES = { '0': ['#FFF1E5', '#1D0716'], '1': ['#1D0716', '#FFF1E5'] };
+    var theme = null;
+    function onScroll() {
+      root.classList.toggle('nav--scrolled', scrollY > 8);
+      var y = 35, pick = null; // the bar's middle
+      zones.forEach(function (z) { var b = z.getBoundingClientRect(); if (b.top <= y && b.bottom > y) pick = z; });
+      var next = pick && pick.getAttribute('data-nav');
+      if (!THEMES[next] || next === theme) return;
+      theme = next;
+      root.style.setProperty('--_colors---nav--nav-white', THEMES[next][0]);
+      root.style.setProperty('--_colors---nav--nav-dark', THEMES[next][1]);
+    }
+    var queued = false;
+    addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; onScroll(); });
+    }, { passive: true });
+    addEventListener('resize', function () {
+      if (innerWidth >= DESKTOP) { closeItems(); if (root.classList.contains('nav--menu-open')) setOpen(false); }
+    }, { passive: true });
+    onScroll();
+  })();
+</script>

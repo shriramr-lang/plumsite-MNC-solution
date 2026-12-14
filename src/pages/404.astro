@@ -1,0 +1,37 @@
+---
+// Unknown paths under the mount return a real 404 (not the page with a 200,
+// which would create duplicate URLs), with the main site's chrome if the app has it.
+import versions from '../lib/asset-versions.json';
+import { href, ctaHref } from '../lib/site';
+import { PAGE } from '../lib/content';
+import { navbar, footer, navScript, CHROME, NAV_DEFAULT } from '../lib/chrome';
+const v = versions as Record<string, string>;
+const asset = (p: string) => `${href(p)}?v=${v[p] ?? '0'}`;
+Astro.response.status = 404;
+// Never cache a 404: Cloudflare would otherwise hold it for hours.
+Astro.response.headers.set('Cache-Control', 'no-store');
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found | {PAGE.crumb}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href={href('favicon-32.png')}>
+{CHROME && <link rel="stylesheet" href={asset('plum-chrome/chrome.css')}>}
+<link rel="stylesheet" href={asset('app.css')}>
+</head>
+<body class:list={['app', { 'app--chrome': CHROME }]}>
+<Fragment set:html={navbar} />
+<main id="main" data-nav={NAV_DEFAULT}>
+  <section class="hero" data-nav="1">
+    <h1 class="hero__title">This page isn’t here</h1>
+    <p class="hero__lede">The page you asked for doesn’t exist.</p>
+    <p><a class="btn" href={href('')}>Go to {PAGE.crumb}</a></p>
+    <p><a class="btn btn--quiet" href={ctaHref('404')} data-cta="404">Get started</a></p>
+  </section>
+</main>
+<Fragment set:html={footer} />
+<Fragment set:html={navScript} />
+</body>
+</html>

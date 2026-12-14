@@ -1,0 +1,22 @@
+---
+// An illustration from IMAGES in content.ts. Until the file is generated and
+// `ready` is set, it renders as a dashed box holding its Midjourney prompt,
+// with a [PLACEHOLDER] marker so `npm run check` fails until it is replaced.
+// `standIn` shows a borrowed image in the slot but keeps the marker, so a
+// stand-in cannot pass the check by mistake.
+import { href } from '../lib/site';
+interface Props { img: { file: string; ar: string; ready: boolean; standIn?: boolean; width: number; height: number; alt: string; prompt: string }; class?: string; sizes?: string }
+const { img, class: cls = '', sizes = '(max-width: 991px) 100vw, 640px' } = Astro.props;
+const name = img.file.split('/').pop();
+---
+{img.ready ? (
+  <img class={cls} src={href(img.file)} sizes={sizes} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async" data-todo={img.standIn ? '[PLACEHOLDER stand-in image]' : undefined} />
+) : (
+  <figure class={`mj-ph ${cls}`} style={`aspect-ratio:${img.ar.replace(':', '/')}`} data-todo="[PLACEHOLDER image to generate]">
+    <figcaption>
+      <span class="mj-k">Image to generate: {name}, {img.ar}</span>
+      <span class="mj-alt">Alt text: {img.alt}</span>
+      <code class="mj-p">{img.prompt}</code>
+    </figcaption>
+  </figure>
+)}

@@ -1,0 +1,25 @@
+{
+  "name": "mnc-solution",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plum’s India employee benefits page for global companies, served at https://www.plumhq.com/mnc-solution on Webflow Cloud.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --base /mnc-solution",
+    "build": "astro build --base /mnc-solution",
+    "preview": "astro preview --base /mnc-solution",
+    "check": "node scripts/check-build.mjs",
+    "versions": "node scripts/version-assets.mjs",
+    "og": "node scripts/make-og.mjs && node scripts/version-assets.mjs",
+    "site-files": "node scripts/site-files.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.3.5"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
+  }
+}
